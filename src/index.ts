@@ -401,7 +401,6 @@ const comprasPorCliente = clientesUnicos.map(idClientes=>{
         return total+venda.valor_total
     },0)
 
-    //sort() organiza os elementos de um array.
     return {
         id_cliente:idClientes?.id_cliente,
         nome:idClientes?.nome,
@@ -412,6 +411,53 @@ const comprasPorCliente = clientesUnicos.map(idClientes=>{
     }
 })
 
-
-
+//sort() organiza os elementos de um array.
 console.log(comprasPorCliente.sort((a,b)=>b.total_comprado-a.total_comprado))
+
+
+// //#### Nível 4: Desafio Extra de Datas (Time Series Básico)
+
+// - Descobrir qual foi o **dia do mês** com o maior volume de faturamento. (Você precisará manipular a string ISO, ex: `"2026-09-18T14:30:00Z"`, para extrair apenas a data e agrupar as vendas por dia).
+
+console.log("Nível 4")
+
+type IVendaAgrupada = Record<string,number>
+
+const horaAgora =  new Date()
+
+const vendasAgrupadas:IVendaAgrupada = {}
+
+const dataComMaiorVenda = {data_completa:"",valor_total:0} as {data_completa:string,valor_total:number}
+
+for (let i = 0; i<listaVendas.length;i++){
+
+    //vendaAtual guarda a venda da posição atual
+    const vendaAtual = listaVendas[i]
+
+    //if (!vendaAtual) verifica se ela não existe.
+    if(!vendaAtual){
+        //continue pula para a próxima repetição do for.
+        continue
+    }
+
+
+    const data =  new Date(vendaAtual.data_venda).getDate()
+    const ano = new Date(vendaAtual.data_venda).getFullYear()
+    const mes =  new Date(vendaAtual.data_venda).getMonth()
+
+    const dataCompleta = (`${ano}-${mes}-${data}`)
+
+    if(!vendasAgrupadas[dataCompleta]){
+        vendasAgrupadas[dataCompleta] = vendaAtual.valor_total
+    }
+
+    vendasAgrupadas[dataCompleta] += vendaAtual.valor_total
+
+    if(dataComMaiorVenda.valor_total<vendasAgrupadas[dataCompleta]){
+        dataComMaiorVenda.data_completa = dataCompleta
+        dataComMaiorVenda.valor_total = vendasAgrupadas[dataCompleta]
+    }
+}
+
+console.log(vendasAgrupadas)
+console.log(dataComMaiorVenda)
