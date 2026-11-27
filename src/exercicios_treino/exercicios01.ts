@@ -36,6 +36,7 @@ console.log("")
 type IResumoVendas =  Record<"valor_total_vendido"|"qtd_total_itens_vendidos",number>
 
 const resumoVendas =  listaVendas.reduce((acc,current)=>{
+    // Retornamos o acc para ignorar a venda cancelada e manter o acumulador sem alterações, permitindo que o reduce() continue para a próxima iteração.
     if(current.status === "CANCELADO"){
         return acc
     }
@@ -53,3 +54,28 @@ const resumoVendas =  listaVendas.reduce((acc,current)=>{
 
 console.log(resumoVendas)
 
+// Resumo de vendas por status
+// Crie um objeto chamado vendasPorStatus que conte quantas vendas existem em cada status, ignorando as vendas canceladas.
+
+// Por exemplo, a estrutura do resultado seria:
+// {
+//   PAGO: 10,
+//   PENDENTE: 10,
+//   CANCELADO: 10
+// }
+
+type IVendasPorStatus = Record<string,number>
+
+const vendasPorStatus = listaVendas.reduce((acc,current)=>{
+
+
+    if(acc === current.status){
+        return acc
+    }
+
+    (acc + current.status)
+
+    return acc
+}, {} as IVendasPorStatus)
+
+console.log(vendasPorStatus)
