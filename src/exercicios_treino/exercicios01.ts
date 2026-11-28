@@ -59,9 +59,11 @@ console.log(resumoVendas)
 
 // Por exemplo, a estrutura do resultado seria:
 // {
-//   PAGO: 10,
-//   PENDENTE: 10,
-//   CANCELADO: 10
+// CONCLUIDO: 1, 
+// EM_PROCESSAMENTO:1, 
+// ENVIADO: 1, 
+// CANCELADO: 1 
+//   
 // }
 
 type IVendasPorStatus = Record<string,number>
@@ -69,8 +71,14 @@ type IVendasPorStatus = Record<string,number>
 const vendasPorStatus = listaVendas.reduce((acc,current)=>{
 
 
-    if(acc === current.status){
-        return acc
+    if(acc[current.status] === undefined){
+        acc[current.status] = 1
+    }
+    {
+        //! chamado de Non-null Assertion Operator
+        //Ele diz ao TypeScript:
+        //Pode confiar, eu garanto que esse valor não é null nem undefined. 
+        acc[current.status]! += 1
     }
 
     (acc + current.status)
@@ -79,3 +87,49 @@ const vendasPorStatus = listaVendas.reduce((acc,current)=>{
 }, {} as IVendasPorStatus)
 
 console.log(vendasPorStatus)
+
+//Optional Chaining (?.)
+//Permite acessar uma propriedade sem gerar erro caso o valor anterior seja null ou undefined.
+
+//?? — Nullish Coalescing
+//Define um valor padrão caso o valor seja null ou undefined.
+
+// ! — Non-null Assertion
+// Informa ao TypeScript que você garante que o valor não é null nem undefined.
+//! não faz uma verificação real. Se o valor for undefined durante a execução, ele não vai impedir erros.
+
+
+//Ranking de vendas por mês
+//agrupar o valor total das vendas por mês e descobrir qual mês teve o maior faturamento.
+//Ex:
+// {
+//     mes_com_maior_venda: "2026-09",
+//     valor_total: 23000
+// }
+
+type IVendaAgrupada = Record<string, number>;
+
+type IDataComMaiorVenda = {
+    mes_com_maior_venda: string;
+    valor_total: number;
+};
+
+const mesComMaiorVenda:IDataComMaiorVenda  = {mes_com_maior_venda:"",valor_total:0}
+
+const contagemMesVencedor = listaVendas.reduce((acc,current)=>{
+    const mes = new Date(current.data_venda).getMonth()
+    const ano = new Date(current.data_venda).getFullYear()
+
+    const dataCompleta =  (`${mes}-${ano}`)
+
+    if(acc[dataCompleta]===undefined){
+        acc[dataCompleta] = current.valor_total
+    }{
+        acc[dataCompleta] += current.valor_total
+    }
+
+    return acc
+}, {} as IVendaAgrupada )
+
+console.log(mesComMaiorVenda)
+
