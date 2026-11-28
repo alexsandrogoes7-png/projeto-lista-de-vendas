@@ -5,12 +5,6 @@ const listaVendas = await importVenda()
 // //Nível 1 — Desafio 1
 // Objetivo: calcular o valor total de todas as vendas que não foram canceladas.
 
-// Regras:
-// - Utilize o nosso listaVendas.
-// - Não considere vendas com status "CANCELADO".
-// - Não precisa formatar em reais ainda.
-// Uma pista para começar:
-
 //Porque quando tipamos como number da NaN e quando usamos 0 não da.
 //estaria tentando somar um número a um valor que ainda está undefined.
 let vendasTotais = 0
@@ -116,7 +110,7 @@ type IDataComMaiorVenda = {
 
 const mesComMaiorVenda:IDataComMaiorVenda  = {mes_com_maior_venda:"",valor_total:0}
 
-const contagemMesVencedor = listaVendas.reduce((acc,current)=>{
+const vendasAgrupadas = listaVendas.reduce((acc,current)=>{
     const mes = new Date(current.data_venda).getMonth()
     const ano = new Date(current.data_venda).getFullYear()
 
@@ -128,8 +122,22 @@ const contagemMesVencedor = listaVendas.reduce((acc,current)=>{
         acc[dataCompleta] += current.valor_total
     }
 
+    //for...of percorre os valores de uma lista (array).
+
+    //for...in percorre as chaves de um objeto.
+
     return acc
 }, {} as IVendaAgrupada )
+
+
+  for (const mes in vendasAgrupadas){
+        if(vendasAgrupadas[mes]!>mesComMaiorVenda.valor_total){
+            mesComMaiorVenda.mes_com_maior_venda = mes
+            mesComMaiorVenda.valor_total != vendasAgrupadas[mes]
+        }
+    }
+
+console.log(vendasAgrupadas)
 
 console.log(mesComMaiorVenda)
 
