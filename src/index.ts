@@ -24,10 +24,9 @@ const listaDeCidadesUnicas = desafioNivel01.Task02ListaDeCidadesUnicasComEntrega
 console.table(listaDeCidadesUnicas.map((cidade, index)=>({Cidade:cidade, })))
 
 
-// Desafio 02
-
-// Desafio 03
-
-// Desafio 04
+// Task 003 - Criar uma lista com todos os status de venda únicos que existem na base.
+console.log('\nTask 003 - Criar uma lista com todos os status de venda únicos que existem na base.');
+const statusUnicosDeVenda = desafioNivel01.Task03ListaDeStatusDeVendasUnicosQueExistem(listaVendas)
+console.table(statusUnicosDeVenda)
 
 

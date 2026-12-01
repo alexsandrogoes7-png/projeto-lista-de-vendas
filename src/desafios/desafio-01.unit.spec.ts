@@ -15,10 +15,16 @@ describe("Nível 1: Exploração e Valores Únicos", () => {
         expect(categorias.length).toBe(4)
     })
 
-    test("Task 01 - Criar uma lista com os nomes de todas as cidades únicas onde houve entregas.", ()=>{
+    test("Task 02 - Criar uma lista com os nomes de todas as cidades únicas onde houve entregas.", ()=>{
         const cidades = desafioNivel01.Task02ListaDeCidadesUnicasComEntregas(listaVendas)
 
         expect(cidades.length).toBe(8)      
 
+    })
+
+    test("Task 03 - Criar uma lista com todos os status de venda únicos que existem na base." ,()=>{
+        const status = desafioNivel01.Task03ListaDeStatusDeVendasUnicosQueExistem(listaVendas)
+
+        expect(status.length).toBe(4)
     })
 })

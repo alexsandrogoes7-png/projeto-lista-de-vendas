@@ -19,7 +19,10 @@ export class DesafioNivel01 {
     /**
      Cria uma lista com todos os status de venda únicos que existem na base.
      */
-    Task03ListaDeStatusDeVendasUnicosQueExistem() { }
+    Task03ListaDeStatusDeVendasUnicosQueExistem(venda:IVenda[]):string[] {
+        const statusVendas = venda.map(venda=>venda.status);
+        return [...new Set(statusVendas)];
+     }
 
     /** 
     Cria um objeto contendo a contagem de vendas por método de pagamento (Ex: {"PIX": 8, "CARTAO_CREDITO": 5...})
