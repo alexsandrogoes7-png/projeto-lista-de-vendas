@@ -27,5 +27,9 @@ export class DesafioNivel01 {
     /** 
     Cria um objeto contendo a contagem de vendas por método de pagamento (Ex: {"PIX": 8, "CARTAO_CREDITO": 5...})
     */
-    Task04ObjetoComResumoDeVendasPorMétodoDePagamento() { }
+    Task04ObjetoComResumoDeVendasPorMétodoDePagamento(venda:IVenda[]){
+        const vendasPorMetodo = venda.reduce((acc,current)=>({...acc,[current.pagamento.metodo]:(acc[current.pagamento.metodo]||0)+1}),{} as Record<string,number>)
+
+        return vendasPorMetodo
+     }
 }

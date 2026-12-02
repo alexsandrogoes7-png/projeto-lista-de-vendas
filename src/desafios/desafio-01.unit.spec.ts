@@ -27,4 +27,16 @@ describe("Nível 1: Exploração e Valores Únicos", () => {
 
         expect(status.length).toBe(4)
     })
+
+    test("Task 004 - Criar um objeto contendo a contagem de vendas por método de pagamento (Ex: {'PIX': 8, 'CARTAO_CREDITO': 5...}",()=>{
+        const metodosDePagamento = desafioNivel01.Task04ObjetoComResumoDeVendasPorMétodoDePagamento(listaVendas)
+        //toEqual() compara a estrutura e os valores do objeto.
+        expect(metodosDePagamento).toEqual(
+            {
+                PIX: 68,
+                BOLETO: 66,
+                CARTAO_CREDITO: 66
+            }
+        );
+    })
 })

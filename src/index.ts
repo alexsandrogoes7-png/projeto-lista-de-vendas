@@ -29,4 +29,7 @@ console.log('\nTask 003 - Criar uma lista com todos os status de venda únicos q
 const statusUnicosDeVenda = desafioNivel01.Task03ListaDeStatusDeVendasUnicosQueExistem(listaVendas)
 console.table(statusUnicosDeVenda)
 
-
+//Task 004 - Criar um objeto contendo a contagem de vendas por método de pagamento (Ex: {"PIX": 8, "CARTAO_CREDITO": 5...}).
+console.log('\nTask 004 - Criar um objeto contendo a contagem de vendas por método de pagamento (Ex: {"PIX": 8, "CARTAO_CREDITO": 5...}).');
+const contagemMetodoDePagamento = desafioNivel01.Task04ObjetoComResumoDeVendasPorMétodoDePagamento(listaVendas)
+console.table(contagemMetodoDePagamento)
