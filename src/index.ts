@@ -1,5 +1,6 @@
 import { DesafioNivel01 } from "./desafios/desafio-01.js";
 import { importVenda } from "./utils/import-file.js";
+import { DesafioNivel02 } from "./desafios/desafio-02.js";
 
 
 // Inicia configuracoes basicas
@@ -33,3 +34,6 @@ console.table(statusUnicosDeVenda)
 console.log('\nTask 004 - Criar um objeto contendo a contagem de vendas por método de pagamento (Ex: {"PIX": 8, "CARTAO_CREDITO": 5...}).');
 const contagemMetodoDePagamento = desafioNivel01.Task04ObjetoComResumoDeVendasPorMétodoDePagamento(listaVendas)
 console.table(contagemMetodoDePagamento)
+
+console.log("Task 01 - Criar um objeto resumo_geral com os seguintes atributos (ignorando os cancelados): 1-valor_total_vendido (Soma de todas as vendas válidas) 2-qtd_total_itens_vendidos (Soma das quantidades de todos os itens) 3-ticket_medio (Valor total vendido dividido pelo número de pedidos válidos)
+)

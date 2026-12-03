@@ -4,8 +4,18 @@ import { importVenda } from "../utils/import-file.js";
 
 const listaVendas = await importVenda()
 
-let DesafioNivel02: DesafioNivel02
+let desafioNivel02: DesafioNivel02
 
-describe("Nível 1: Exploração e Valores Únicos", () => {
+describe("Nível 2: Agregações Gerais e Catálogo", () => {
     desafioNivel02 = new DesafioNivel02()
+
+    test("Task 01 - Criar um objeto resumo_geral com os seguintes atributos (ignorando os cancelados): 1-valor_total_vendido (Soma de todas as vendas válidas) 2-qtd_total_itens_vendidos (Soma das quantidades de todos os itens) 3-ticket_medio (Valor total vendido dividido pelo número de pedidos válidos)",()=>{
+        const resumoGeral = desafioNivel02.Task01ObjetoResumoGeral(listaVendas)
+
+        expect(resumoGeral).toEqual({
+        valorTotalVendido: 1191012.4999999998,
+        quantidadeItensVendidos: 955,
+        ticketMedio: 6335.172872340424
+    })
+    })
 })
