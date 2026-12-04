@@ -24,4 +24,23 @@ export class DesafioNivel02{
             ticketMedio
         }
     }
+
+    Task02ProdutosCatalogo(venda:IVenda[]){
+        const produtosRepetidos = venda.flatMap(venda=>venda.itens).sort((a,b)=>b.preco_unitario-a.preco_unitario).map(produto=>({nome: produto.nome,
+            preco_unitario:produto.preco_unitario
+        }))
+
+        const nomesUnicos = new Set<string>()
+
+        const produtos_catalogo = produtosRepetidos.filter(produto=>{
+            if(nomesUnicos.has(produto.nome)){
+                return false
+            }
+
+            nomesUnicos.add(produto.nome)
+            return true
+        })
+
+        return(produtos_catalogo)
+    }
 }

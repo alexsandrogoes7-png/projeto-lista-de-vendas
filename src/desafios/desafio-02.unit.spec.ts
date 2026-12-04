@@ -18,4 +18,25 @@ describe("Nível 2: Agregações Gerais e Catálogo", () => {
         ticketMedio: 6335.172872340424
     })
     })
+
+    test("Task 02 - Criar uma lista chamada produtos_catalogo contendo os objetos de todos os produtos únicos que foram vendidos.",()=>{
+        const produtosCatalogo = desafioNivel02.Task02ProdutosCatalogo(listaVendas)
+
+        console.log(produtosCatalogo)
+
+        expect(produtosCatalogo.map(nome=>nome.nome)).toEqual(
+            [
+                'Notebook Pro 15',
+                'Placa de Vídeo RTX 4060',
+                'Monitor Ultrawide 29',
+                'Mesa de Escritório em L',
+                'Teclado Mecânico RGB',
+                'SSD NVMe 1TB',
+                'Cadeira de Escritório Basic',
+                'Headset Gamer Pro',
+                'Mouse Sem Fio Ergonomico'
+            ]
+        )
+    })
+
 })
