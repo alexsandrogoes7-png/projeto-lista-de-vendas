@@ -436,8 +436,9 @@ for (let i = 0; i < listaVendas.length; i++) {
     //vendaAtual guarda a venda da posição atual
     const vendaAtual = listaVendas[i]
 
-    //if (!vendaAtual) verifica se ela não existe.
-    if (!vendaAtual) {
+
+    //if (!vendaAtual) verifica se ela não existe OU se estiver cancelada, o continue pula para a próxima repetição do for
+    if (!vendaAtual || vendaAtual.status === "CANCELADO") {
         //continue pula para a próxima repetição do for.
         continue
     }
@@ -445,12 +446,12 @@ for (let i = 0; i < listaVendas.length; i++) {
 
     const data = new Date(vendaAtual.data_venda).getDate()
     const ano = new Date(vendaAtual.data_venda).getFullYear()
-    const mes = new Date(vendaAtual.data_venda).getMonth()
+    const mes = new Date(vendaAtual.data_venda).getMonth()+1
 
     const dataCompleta = (`${ano}-${mes}-${data}`)
 
     if (!vendasAgrupadas[dataCompleta]) {
-        vendasAgrupadas[dataCompleta] = vendaAtual.valor_total
+        vendasAgrupadas[dataCompleta] = 0
     }
 
     vendasAgrupadas[dataCompleta] += vendaAtual.valor_total

@@ -1,7 +1,8 @@
-import { DesafioNivel01 } from "./desafios/desafio-01.js";
 import { importVenda } from "./utils/import-file.js";
+import { DesafioNivel01 } from "./desafios/desafio-01.js";
 import { DesafioNivel02 } from "./desafios/desafio-02.js";
 import { DesafioNivel03 } from "./desafios/desafio-03.js";
+import { DesafioNivel04 } from "./desafios/desafio-04-extra.js";
 
 
 // Inicia configuracoes basicas
@@ -9,6 +10,7 @@ const listaVendas = await importVenda()
 const desafioNivel01 = new DesafioNivel01()
 const desafioNivel02 = new DesafioNivel02();
 const desafioNivel03 = new DesafioNivel03();
+const desafioNivel04 = new DesafioNivel04()
 
 
 // Desafio Nível 1: Exploração e Valores Únicos
@@ -65,3 +67,7 @@ console.log(resumoPorCidade)
 console.log("\n Nível 3 - Task 03 - Criar uma lista de objetos chamada ranking_clientes com as informações pessoais de cada cliente e um campo extra de resumo contendo:qtd_compras_validas(Quantos pedidos válidos ele fez),total_comprado (Soma em dinheiro de tudo que ele comprou), Regra extra: Esta lista deve estar ordenada pelo total_comprado, mostrando primeiro o cliente que mais gastou e por último o que menos gastou.")
 const rankingClientes = desafioNivel03.Task03RankingClientes(listaVendas)
 console.table(rankingClientes)
+
+console.log("\n Nível 4 - EXTRA - Descobrir qual foi o dia do mês com o maior volume de faturamento. (Você precisará manipular a string ISO, ex: '2026-09-18T14:30:00Z', para extrair apenas a data e agrupar as vendas por dia")
+const dataTimes =desafioNivel04.DesafioExtra(listaVendas)
+console.log(dataTimes)
