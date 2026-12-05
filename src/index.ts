@@ -1,12 +1,14 @@
 import { DesafioNivel01 } from "./desafios/desafio-01.js";
 import { importVenda } from "./utils/import-file.js";
 import { DesafioNivel02 } from "./desafios/desafio-02.js";
+import { DesafioNivel03 } from "./desafios/desafio-03.js";
 
 
 // Inicia configuracoes basicas
 const listaVendas = await importVenda()
 const desafioNivel01 = new DesafioNivel01()
 const desafioNivel02 = new DesafioNivel02();
+const desafioNivel03 = new DesafioNivel03();
 
 
 // Desafio Nível 1: Exploração e Valores Únicos
@@ -51,3 +53,15 @@ console.table(resumoGeral)
  console.log("\n Nível 2 - Task 02 - Criar uma lista chamada produtos_catalogo contendo os objetos de todos os produtos únicos que foram vendidos. Regra extra: A lista não pode ter produtos duplicados e deve estar ordenada do produto mais caro para o mais barato.")
 const produtosCatalogo = desafioNivel02.Task02ProdutosCatalogo(listaVendas)
 console.table(produtosCatalogo)
+
+console.log("\n Nível 3 - Task 01 - Criar uma lista de objetos chamada resumo_por_categoria com os atributos:nome_categoria, valor_total_vendido, qtd_total_itens")
+const resumoPorCategoria = desafioNivel03.Task01ResumoPorCategoria(listaVendas)
+console.table(resumoPorCategoria)
+
+console.log("\n Nível 3 - Task 02 - Task 02 - Criar uma lista de objetos chamada resumo_por_cidade com os atributos: nome_cidade, valor_total_vendido, qtd_total_itens, produto_mais_vendido -> (Um sub-objeto contendo: nome_produto, valor_total_gerado, qtd_total_vendida daquele produto específico na cidade")
+const resumoPorCidade = desafioNivel03.Task02ResumoPorCidade(listaVendas)
+console.log(resumoPorCidade)
+
+console.log("\n Nível 3 - Task 03 - Criar uma lista de objetos chamada ranking_clientes com as informações pessoais de cada cliente e um campo extra de resumo contendo:qtd_compras_validas(Quantos pedidos válidos ele fez),total_comprado (Soma em dinheiro de tudo que ele comprou), Regra extra: Esta lista deve estar ordenada pelo total_comprado, mostrando primeiro o cliente que mais gastou e por último o que menos gastou.")
+const rankingClientes = desafioNivel03.Task03RankingClientes(listaVendas)
+console.table(rankingClientes)

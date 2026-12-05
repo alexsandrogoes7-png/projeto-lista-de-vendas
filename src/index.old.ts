@@ -410,7 +410,7 @@ const comprasPorCliente = clientesUnicos.map(idClientes => {
         telefone: idClientes?.telefone,
         qtd_compras_validas: comprasValidas.length,
         total_comprado: totalComprado
-    }
+    } as IRankingCliente
 })
 
 //sort() organiza os elementos de um array.
